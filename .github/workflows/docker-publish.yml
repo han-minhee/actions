@@ -51,7 +51,7 @@ jobs:
             ${{ github.repository }}
             ghcr.io/${{ github.repository }}
       - name: Get opi-api Version Info
-        run: echo "OPI_API_VERSION=$(go list -m -f '{{.Version}}' github.com/opiproject/opi-api || echo 'undefined')" >> $GITHUB_ENV
+        run: echo "OPI_API_VERSION=$(go list -m -f '{{.Version}}' github.com/opiproject/opi-api || echo 'undefined')" >> "$GITHUB_ENV"
 
       - name: Build and push Docker image
         id: build-and-push
@@ -86,14 +86,14 @@ jobs:
       - name: Install Docker Compose v2.36.0
         run: |
           mkdir -p ~/.docker/cli-plugins/
-          curl -SL https://github.com/docker/compose/releases/download/v2.36.0/docker-compose-linux-$(uname -m) -o ~/.docker/cli-plugins/docker-compose
+          curl -SL "https://github.com/docker/compose/releases/download/v2.36.0/docker-compose-linux-$(uname -m)" -o ~/.docker/cli-plugins/docker-compose
           chmod +x ~/.docker/cli-plugins/docker-compose
           docker compose version
 
       - name: Install additional kernel modules needed for OPI like VRF
         run: |
           sudo apt-get update
-          sudo apt-get install -y linux-modules-extra-$(uname -r)
+          sudo apt-get install -y "linux-modules-extra-$(uname -r)"
 
       - name: Load additional kernel modules needed for OPI like VRF
         run: sudo modprobe -v vrf
